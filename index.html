@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>London with Mom &amp; Dad · Sep 28 – Oct 9, 2026</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+
+<!--
+  Built in Claude's brand system.
+  Anthropic's licensed fonts (Styrene, Tiempos, Copernicus) can't be embedded,
+  so this uses the closest free pairing: Source Serif 4 (display) + Inter (body),
+  with Claude's real palette: cream #F0EEE6, ink #21201C, clay accent #D97757.
+  The day-by-day plan is rendered from data with a focus toggle (History / Food).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F0EEE6;
+    --surface:#FBFAF6;
+    --surface-2:#F6F4ED;
+    --ink:#21201C;
+    --ink-soft:#5E5C53;
+    --ink-faint:#8C897E;
+    --accent:#D97757;
+    --accent-deep:#BD5D3E;
+    --accent-wash:#F6E5DC;
+    --tan:#CAB193;
+    --line:#E4E1D6;
+    --line-soft:#ECEAE1;
+    --radius:18px;
+    --radius-sm:11px;
+    --shadow:0 1px 2px rgba(33,32,28,.04), 0 8px 24px rgba(33,32,28,.06);
+    --maxw:880px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:16.5px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px;}
+  h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.18;color:var(--ink);letter-spacing:-.01em;}
+  a{color:var(--accent-deep);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(120% 120% at 88% -10%, rgba(217,119,87,.14), rgba(217,119,87,0) 55%),
+      linear-gradient(180deg,#F4F2EA 0%, var(--bg) 100%);
+    border-bottom:1px solid var(--line);
+    padding:54px 0 40px;
+  }
+  .spark{width:34px;height:34px;display:block;margin-bottom:20px;}
+  .eyebrow{
+    font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent-deep);margin:0 0 14px;
+  }
+  .hero h1{font-size:clamp(33px,6vw,52px);margin:0 0 14px;}
+  .hero .sub{font-size:18px;color:var(--ink-soft);max-width:60ch;margin:0 0 26px;}
+  .facts{display:flex;flex-wrap:wrap;gap:9px;}
+  .chip{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:500;color:var(--ink-soft);
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .chip b{color:var(--ink);font-weight:600;}
+
+  /* ---------- Sticky nav ---------- */
+  nav.daynav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(240,238,230,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .daynav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:11px 22px;
+    display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;
+  }
+  .daynav-inner::-webkit-scrollbar{display:none;}
+  .daynav a{
+    flex:0 0 auto;font-size:13px;font-weight:600;color:var(--ink-soft);
+    background:var(--surface);border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px;white-space:nowrap;
+  }
+  .daynav a:hover{color:var(--accent-deep);border-color:var(--accent);text-decoration:none;}
+  .daynav a.sec{background:var(--accent-wash);border-color:#EBD2C6;color:var(--accent-deep);}
+
+  /* ---------- Sections ---------- */
+  section{padding:42px 0;border-bottom:1px solid var(--line-soft);}
+  section.tight{padding:34px 0;}
+  .sec-label{
+    font-size:12.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--accent-deep);margin:0 0 8px;
+  }
+  section h2{font-size:clamp(24px,4vw,31px);margin:0 0 18px;}
+  section > .wrap > p{color:var(--ink-soft);max-width:68ch;}
+  .lead{font-size:17.5px;color:var(--ink-soft);}
+
+  /* ---------- Focus tabs ---------- */
+  .focusbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:2px 0 6px;}
+  .tabs{display:inline-flex;gap:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px;}
+  .tabs button{
+    border:none;background:transparent;cursor:pointer;
+    font-family:"Inter";font-size:14px;font-weight:600;color:var(--ink-soft);
+    padding:9px 17px;border-radius:999px;transition:background .15s,color .15s,box-shadow .15s;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .tabs button:hover:not(.active){color:var(--accent-deep);}
+  .tabs button.active{background:var(--accent);color:#fff;box-shadow:var(--shadow);}
+  #focusline{margin:6px 0 14px;}
+
+  /* ---------- Day cards ---------- */
+  #days{animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+  .day{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:24px 24px 20px;margin:16px 0;scroll-margin-top:70px;
+    border-left:4px solid var(--accent);
+  }
+  .day.rest{border-left-color:var(--tan);}
+  .day.trip{border-left-color:#7C9885;}
+  .day-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;}
+  .day-num{
+    font-family:"Source Serif 4",serif;font-weight:700;font-size:14px;
+    color:#fff;background:var(--accent);border-radius:8px;
+    padding:5px 10px;flex:0 0 auto;letter-spacing:.02em;
+  }
+  .day.rest .day-num{background:var(--tan);color:#3d3320;}
+  .day.trip .day-num{background:#7C9885;}
+  .day-head h3{font-size:21px;margin:0 0 2px;}
+  .day-date{margin:0;color:var(--ink-faint);font-size:14px;font-weight:500;}
+  .day-head .grow{flex:1 1 200px;}
+  .tag{
+    flex:0 0 auto;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:5px 10px;border-radius:999px;align-self:center;
+    background:var(--accent-wash);color:var(--accent-deep);
+  }
+  .tag.rest{background:#F1EADC;color:#8a6d36;}
+  .tag.trip{background:#E7EFE8;color:#4f6b58;}
+  .slots{margin-top:16px;display:grid;gap:13px;}
+  .slot{display:grid;grid-template-columns:108px 1fr;gap:14px;align-items:start;}
+  .slot-label{
+    font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--accent-deep);padding-top:2px;
+  }
+  .slot p{margin:0;color:var(--ink);font-size:15.5px;line-height:1.55;}
+  .slot p .place{font-weight:600;}
+  .day-note{
+    margin:16px 0 0;padding:11px 14px;background:var(--surface-2);
+    border-radius:var(--radius-sm);font-size:14px;color:var(--ink-soft);
+    border:1px solid var(--line-soft);
+  }
+  .day-note b{color:var(--ink);}
+
+  /* ---------- Tables ---------- */
+  .tablecard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-top:8px;}
+  table{width:100%;border-collapse:collapse;font-size:15px;}
+  th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+  th{background:var(--surface-2);font-family:"Inter";font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);}
+  tr:last-child td{border-bottom:none;}
+  td b{font-weight:600;}
+  .money td:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .total td{background:var(--accent-wash);font-weight:700;color:var(--ink);border-top:1px solid #EBD2C6;}
+
+  /* ---------- Callout cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px;}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 18px;box-shadow:var(--shadow);}
+  .card h4{font-size:16px;margin:0 0 7px;}
+  .card p{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.55;}
+  .card .ico{font-size:20px;display:block;margin-bottom:8px;}
+
+  ul.clean{list-style:none;padding:0;margin:8px 0 0;}
+  ul.clean li{position:relative;padding:7px 0 7px 26px;border-bottom:1px solid var(--line-soft);color:var(--ink-soft);font-size:15px;}
+  ul.clean li:last-child{border-bottom:none;}
+  ul.clean li::before{content:"";position:absolute;left:4px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--accent);}
+  ul.clean li b{color:var(--ink);}
+
+  .note-strip{background:var(--accent-wash);border:1px solid #EBD2C6;border-radius:var(--radius-sm);padding:15px 17px;font-size:14.5px;color:#7a4a36;margin-top:14px;}
+
+  footer{padding:34px 0 60px;color:var(--ink-faint);font-size:13.5px;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  @media (max-width:560px){
+    .slot{grid-template-columns:1fr;gap:3px;}
+    .slot-label{padding-top:0;}
+    .hero{padding:40px 0 32px;}
+    section{padding:34px 0;}
+    .tabs button{padding:9px 13px;font-size:13.5px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <svg class="spark" viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="#D97757">
+        <rect x="46" y="4" width="8" height="92" rx="4"/>
+        <rect x="4" y="46" width="92" height="8" rx="4"/>
+        <rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(45 50 50)"/>
+        <rect x="46" y="4" width="8" height="92" rx="4" transform="rotate(-45 50 50)"/>
+      </g>
+    </svg>
+    <p class="eyebrow">A Trip Itinerary</p>
+    <h1>London with Mom &amp; Dad</h1>
+    <p class="sub">Eleven unhurried days in the heart of London — one major thing at a time, at a parents' pace. Mom's first visit; Dad's comfort comes first. Flip the focus below between landmark history and London's food scene.</p>
+    <div class="facts">
+      <span class="chip">📅 <b>Sep 28 – Oct 9, 2026</b></span>
+      <span class="chip">🌙 <b>11 nights</b></span>
+      <span class="chip">👥 <b>3 travelers</b></span>
+      <span class="chip">🏨 <b>2 rooms · mid-tier</b></span>
+      <span class="chip">📍 <b>Central, step-free base</b></span>
+      <span class="chip">🌡️ <b>~60°F days, cool nights</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="daynav">
+  <div class="daynav-inner">
+    <a href="#day1">Day 1</a>
+    <a href="#day2">Day 2</a>
+    <a href="#day3">Day 3</a>
+    <a href="#day4">Day 4</a>
+    <a href="#day5">Day 5</a>
+    <a href="#day6">Day 6</a>
+    <a href="#day7">Day 7</a>
+    <a href="#day8">Day 8</a>
+    <a href="#day9">Day 9</a>
+    <a href="#day10">Day 10</a>
+    <a href="#day11">Day 11</a>
+    <a href="#day12">Day 12</a>
+    <a class="sec" href="#stay">Hotels</a>
+    <a class="sec" href="#flights">Flights</a>
+    <a class="sec" href="#dad">Dad logistics</a>
+    <a class="sec" href="#cost">Costs</a>
+    <a class="sec" href="#prep">Checklist</a>
+  </div>
+</nav>
+
+<section class="tight">
+  <div class="wrap">
+    <p class="sec-label">Why these dates</p>
+    <h2>Late September into early October is the sweet spot</h2>
+    <p class="lead">Summer crowds are gone, theatre and museum seasons are in full swing, and hotel rates sit well below peak. Expect mild days around 60°F, cooler evenings in the low 50s, and a passing shower every other day — proper layers-and-a-compact-umbrella weather. Daylight runs roughly 7am to 6:30pm and shortens as you go, so the plan front-loads outdoor and walking days.</p>
+    <div class="note-strip">This is a <b>draft v2</b> tuned to your inputs: parents along, nearby-only day trips, mid-tier hotels. The day-by-day plan now has a <b>focus toggle</b> — switch it between <b>Iconic &amp; History</b> and <b>Food &amp; Markets</b> depending on what the group's in the mood for. Everything is editable.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sec-label">The Plan</p>
+    <h2>Day by day</h2>
+    <div class="focusbar">
+      <span style="font-size:13px;font-weight:600;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.08em;">Focus</span>
+      <div class="tabs" role="tablist">
+        <button data-mode="history" role="tab"><span>🏛</span> Iconic &amp; History</button>
+        <button data-mode="food" role="tab"><span>🍽</span> Food &amp; Markets</button>
+      </div>
+    </div>
+    <p id="focusline" class="lead"></p>
+    <div id="days"></div>
+  </div>
+</section>
+
+<!-- HOTELS -->
+<section id="stay">
+  <div class="wrap">
+    <p class="sec-label">Where to stay</p>
+    <h2>Mid-tier, central, step-free</h2>
+    <p>One base for the whole trip — no moving hotels. All of these are comfortable 4-star options with en-suite bathrooms, a lift, 24-hour reception, and a step-free Tube station nearby. Two rooms (yours + your parents') so everyone has privacy.</p>
+    <div class="tablecard">
+      <table>
+        <thead><tr><th>Hotel</th><th>Area</th><th>~Rate / night</th><th>Why it works</th></tr></thead>
+        <tbody>
+          <tr><td><b>Hotel Indigo Kensington</b></td><td>South Kensington</td><td>~£190 / $240</td><td>Boutique, by the museums, quiet street, step-free</td></tr>
+          <tr><td><b>Strand Palace</b></td><td>Covent Garden</td><td>~£200 / $250</td><td>Iconic spot, walk to Westminster &amp; theatres</td></tr>
+          <tr><td><b>The Tavistock</b></td><td>Bloomsbury</td><td>~£175 / $220</td><td>Next to the British Museum, classic British</td></tr>
+          <tr><td><b>Park Plaza Westminster Bridge</b></td><td>South Bank</td><td>~£210 / $265</td><td>Across from Big Ben, big rooms</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-strip"><b>My pick:</b> South Kensington or Bloomsbury. Both are calm, central, well-connected, and close to several museum "anytime, free, clean bathroom" anchors — which matters for Dad. Budget for <b>11 nights × 2 rooms × ~$240 ≈ $5,280</b>.</p>
+  </div>
+</section>
+
+<!-- FLIGHTS -->
+<section id="flights">
+  <div class="wrap">
+    <p class="sec-label">Getting there</p>
+    <h2>Flights — burn points for business</h2>
+    <p>Ten hours each way at your parents' age makes lie-flat business class worth it. Your Chase UR and Amex MR balances cover all three. Book flights <b>first</b> — award space drives everything else.</p>
+    <div class="cards">
+      <div class="card"><span class="ico">🛬</span><h4>Virgin Atlantic Upper Class</h4><p>Transfer from <b>Amex MR or Chase UR</b>. Your watcher has been showing strong outbound business space (9 seats) on West-Coast→LHR around these late-September dates — the easiest way to get three seats together. Surcharge ~$700/person.</p></div>
+      <div class="card"><span class="ico">💸</span><h4>United Polaris</h4><p>Transfer from <b>Chase UR</b>. Lowest fees by far (~$30 outbound), good lie-flat product. The smart-money pick when seats line up.</p></div>
+      <div class="card"><span class="ico">🇬🇧</span><h4>British Airways Club World</h4><p>Transfer from <b>Chase UR → Avios</b>. Often available, but high surcharges (~$700+). Fine as a backup.</p></div>
+    </div>
+    <p class="note-strip">📡 Your award-flight watcher is already tracking this exact window twice a day and logging history. <b>Outbound business is the priority</b> (the overnight where the bed matters); a low-surcharge United/Aeroplan return is the easy floor if three outbound seats don't line up.</p>
+  </div>
+</section>
+
+<!-- DAD LOGISTICS -->
+<section id="dad">
+  <div class="wrap">
+    <p class="sec-label">Comfort &amp; pace</p>
+    <h2>Dad-friendly logistics</h2>
+    <div class="cards">
+      <div class="card"><span class="ico">🚻</span><h4>Bathrooms</h4><p>Free &amp; clean: department stores (John Lewis, Selfridges, Liberty) and every museum. Paid: train stations (~30–50p). The Citymapper app maps toilets — and the rule of thumb is "nearest museum = nearest free bathroom."</p></div>
+      <div class="card"><span class="ico">🍽️</span><h4>Eating</h4><p>Stick to clean, established places — Dishoom, Wagamama, Pret, Itsu, and proper pubs with full kitchens. Hotel restaurants are safe bets. Skip street stalls and late-night kebabs.</p></div>
+      <div class="card"><span class="ico">🚶</span><h4>Walking pace</h4><p>One major thing per day plus light walking. Two true rest days built in (Day 6, Day 10). Use Ubers freely when tired — London cabs are abundant.</p></div>
+      <div class="card"><span class="ico">🚇</span><h4>Step-free travel</h4><p>Older Tube stations have stairs — Google Maps shows step-free routing. Buses are slower but scenic and have zero stairs, great for tired feet.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COST -->
+<section id="cost">
+  <div class="wrap">
+    <p class="sec-label">The money</p>
+    <h2>Cost breakdown</h2>
+    <p>Mid-tier estimate, three travelers, eleven nights. Flights assume business class on points (fees only). Food focus runs a little higher on meals and a little lower on attractions — call it a wash.</p>
+    <div class="tablecard">
+      <table class="money">
+        <thead><tr><th>Category</th><th>Estimate (USD)</th></tr></thead>
+        <tbody>
+          <tr><td>Hotels — 2 rooms × 11 nights × ~$240</td><td>$5,280</td></tr>
+          <tr><td>Flights — 3 × business on points (fees only)</td><td>$600</td></tr>
+          <tr><td>Food — ~$70/person/day × 12 × 3</td><td>$2,520</td></tr>
+          <tr><td>Transit — Oyster ~$10/person/day × 12 × 3</td><td>$360</td></tr>
+          <tr><td>Attractions — Tower, Abbey, Churchill Rooms, St Paul's, Windsor, Hampton Court, tea, show</td><td>$1,950</td></tr>
+          <tr><td>Day-trip transport — Windsor, Greenwich river bus, Hampton Court</td><td>$240</td></tr>
+          <tr><td>Misc / contingency</td><td>$500</td></tr>
+          <tr class="total"><td><b>Total if you cover everything</b></td><td><b>~$11,450</b></td></tr>
+          <tr class="total"><td><b>Your out-of-pocket if parents cover their own food/incidentals</b></td><td><b>~$7,650</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-strip">Dropping to <b>budget-tier hotels</b> (~$180/night) saves roughly <b>$1,300</b> over the trip. Paying cash for the flights instead of points would add <b>~$9,000–12,000</b> — which is exactly why the points come first.</p>
+  </div>
+</section>
+
+<!-- PREP -->
+<section id="prep">
+  <div class="wrap">
+    <p class="sec-label">Before you go</p>
+    <h2>Pre-trip checklist</h2>
+    <div class="tablecard">
+      <table>
+        <thead><tr><th>Task</th><th>When</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Confirm passports valid 6+ months past return</td><td>Now</td><td>Renewal takes 4–8 weeks</td></tr>
+          <tr><td>Apply for UK ETA (all three)</td><td>Now</td><td>~£10 online, 3+ days lead time — easy to forget</td></tr>
+          <tr><td>Book flights on points</td><td>ASAP</td><td>Award space drives the whole trip</td></tr>
+          <tr><td>Book hotels (2 rooms)</td><td>2–3 months out</td><td>September/October inventory tightens by summer</td></tr>
+          <tr><td>Book timed entries &amp; key restaurants</td><td>1 month out</td><td>Tower/Windsor/Hampton Court tickets; Dishoom, Padella, afternoon tea, farewell dinner</td></tr>
+          <tr><td>Book one West End show</td><td>1 month out</td><td>Tuesday/Thursday evening is calmer</td></tr>
+          <tr><td>Travel insurance</td><td>2 weeks out</td><td>Especially with elderly parents — Allianz / World Nomads</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2 style="margin-top:34px;">Still to confirm</h2>
+    <ul class="clean">
+      <li><b>Trip focus</b> — history-led or food-led? Use the toggle up top; you can mix days from each.</li>
+      <li><b>Mom's wishlist</b> — the plan has strong defaults, but ask if she has an "always wanted to see / eat ___" to slot in.</li>
+      <li><b>Afternoon tea venue</b> — Wolseley (value), Brown's (classic), or Claridge's (fanciest).</li>
+      <li><b>Hotel neighborhood</b> — South Kensington (museums &amp; calm) vs Bloomsbury (British Museum) vs Covent Garden (theatres).</li>
+      <li><b>Dad's meds &amp; GI kit</b> — pack his usuals plus a backup; note the nearest pharmacy to the hotel.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>London with Mom &amp; Dad · Sep 28 – Oct 9, 2026 · Draft v2 (interactive focus)</span>
+    <span>Built by Claude</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- Itinerary data: two focuses, same skeleton ---------- */
+const FOCUS = {
+  history: "Weighted toward London's landmark sights and history — one major monument or museum a day, kept gentle and Dad-friendly, with two true rest days and only short, nearby day trips.",
+  food: "Weighted toward markets, iconic eats and London's food scene — a market or signature meal a day (with Asian and classic-British highlights), still gentle, Dad-friendly, and built on the same easy rhythm."
+};
+
+const ITIN = {
+  history: [
+    {n:1,title:"Arrival & settle in",date:"Monday · September 28",accent:"rest",tag:"Easy · jetlag",slots:[
+      ["Getting in","Most West-Coast flights land LHR morning to midday. Easiest with tired parents and luggage: <span class='place'>Uber / black cab straight to the hotel</span> (~£70, 45–90 min). The Heathrow Express to Paddington (15 min) is faster but means a transfer."],
+      ["Afternoon","Bag-drop on arrival (rooms ready ~3pm). A gentle stretch-the-legs walk in the nearest green space — <span class='place'>St James's Park</span> or <span class='place'>Kensington Gardens</span>. Nothing ambitious."],
+      ["Dinner","Simple, early, near the hotel. A proper pub or <span class='place'>Dishoom</span> if there's one close. Aim for bed by 9pm to reset the clock."]
+    ],note:"💡 <b>Jetlag rule:</b> daylight + a short walk now buys everyone a much better Day 2. Don't nap past 4pm."},
+
+    {n:2,title:"Royal Westminster & wartime London",date:"Tuesday · September 29",accent:"iconic",tag:"Iconic",slots:[
+      ["Morning","<span class='place'>Westminster Abbey</span> — book the 9:30am entry to beat the tour groups (~90 min). Coronations, Poets' Corner, a thousand years of history in one room."],
+      ["Midday","Walk past <span class='place'>Big Ben & Parliament</span>, across Westminster Bridge for the classic photo. Pub lunch at <span class='place'>The Red Lion</span> on Whitehall."],
+      ["Afternoon","<span class='place'>Churchill War Rooms</span> — the underground WWII bunker, one of London's best history sites and fully indoors if it rains. Then stroll St James's Park to <span class='place'>Buckingham Palace</span>."],
+      ["Dinner","Casual near the hotel — still shaking off jetlag."]
+    ],note:"💡 Check the <b>Changing of the Guard</b> schedule (usually alternate days, 11am) — if it lands today, swap it to the morning."},
+
+    {n:3,title:"The Tower & the Crown Jewels",date:"Wednesday · September 30",accent:"iconic",tag:"Iconic",slots:[
+      ["Morning","<span class='place'>Tower of London</span> — book the 10am ticket. Crown Jewels first (before lines build), then the free Yeoman Warder 'Beefeater' tour, which is genuinely excellent. Allow 2.5–3 hrs."],
+      ["Lunch","Walk 5 minutes to <span class='place'>St Katharine Docks</span> — calmer, nicer options than the tourist strip by the Tower."],
+      ["Afternoon","Cross <span class='place'>Tower Bridge</span> (great Mom photo). If energy allows, a slow riverside walk along the South Bank. Otherwise head back to rest."],
+      ["Dinner","Gastropub near the hotel, or <span class='place'>Honest Burgers</span> for something easy."]
+    ],note:"💡 The Tower has cobblestones and some steps — comfortable shoes for Dad, and the Jewels building has seating and is fully step-free."},
+
+    {n:4,title:"British Museum, Covent Garden & a West End show",date:"Thursday · October 1",accent:"iconic",tag:"Iconic",slots:[
+      ["Morning","<span class='place'>British Museum</span> (free, opens 10am). Don't try to see it all — hit the Rosetta Stone, the Egyptian galleries, and the Parthenon Marbles. 2–3 hrs, loads of seating."],
+      ["Lunch","Walk to <span class='place'>Dishoom Covent Garden</span> — exceptional, spotless, very accommodating on dietary needs. Book ahead."],
+      ["Afternoon","Wander <span class='place'>Covent Garden</span>, Seven Dials and Neal's Yard — the prettiest lanes in the city. Mom will love it."],
+      ["Evening","<span class='place'>West End show</span> (pre-booked). Crowd-pleasers: <span class='place'>The Mousetrap</span>, <span class='place'>Les Misérables</span>, or a current musical. Theatres are a short walk from Covent Garden."]
+    ],note:"💡 Book the show 3–4 weeks out for good seats. A Tuesday/Thursday performance is calmer than weekend crowds."},
+
+    {n:5,title:"St Paul's & the historic City",date:"Friday · October 2",accent:"iconic",tag:"Iconic",slots:[
+      ["Morning","<span class='place'>St Paul's Cathedral</span> — Wren's masterpiece, the dome that survived the Blitz. The nave and crypt are step-free; the dome climb (528 steps) is optional and just for you if Dad sits it out."],
+      ["Midday","Cross the <span class='place'>Millennium Bridge</span> over the Thames — one of London's best photo lines, St Paul's behind you, Tate Modern ahead."],
+      ["Afternoon","<span class='place'>Tate Modern</span> (free) for an easy hour, or a slow South Bank riverside walk toward the London Eye. Keep it light."],
+      ["Dinner","South Bank gastropub — <span class='place'>The Anchor & Hope</span> is a classic."]
+    ],note:"💡 A lighter day on purpose — it sits between two big days and gives everyone a breather."},
+
+    {n:6,title:"Slow morning & Borough Market",date:"Saturday · October 3",accent:"rest",tag:"Rest day",slots:[
+      ["Morning","Sleep in. No alarm. This is the built-in recovery day."],
+      ["Lunch","<span class='place'>Borough Market</span> — Saturday is its biggest day. Graze the established stalls: Bread Ahead doughnuts, Brindisa for Spanish, Roast for British. Clean, covered, and bathrooms on site."],
+      ["Afternoon","Choose-your-own: Tate Modern (5 min away), a riverside amble, or simply back to the hotel for 'Mom shops, Dad naps.'"],
+      ["Dinner","<span class='place'>The George Inn</span> — London's last galleried coaching inn, right by Borough. Atmospheric and historic."]
+    ],note:"💡 Protect this day. Three big days in a row burns parents out by mid-trip; this resets everyone for the day trips ahead."},
+
+    {n:7,title:"Museums & afternoon tea",date:"Sunday · October 4",accent:"iconic",tag:"Iconic",slots:[
+      ["Morning","Your pick in South Kensington: the <span class='place'>V&A</span> (fashion, jewelry, design — Mom's favorite) or the <span class='place'>Natural History Museum</span> (the grand Hintze Hall and dinosaurs). Both free, both beautiful, both full of benches."],
+      ["Afternoon","Gentle stroll through <span class='place'>Hyde Park / Kensington Gardens</span> — flat paths, plenty of benches, the Italian Gardens for a photo."],
+      ["4:00pm","<span class='place'>Afternoon tea</span> (book ~1 month ahead): The Wolseley (~£40, classic), Brown's Hotel (~£70), or Claridge's (~£80, Mom-fancy). Skip dinner — tea fills you up."]
+    ],note:"💡 This is the trip's 'treat' — worth dressing up a little and making a moment of it for Mom."},
+
+    {n:8,title:"Windsor Castle",date:"Monday · October 5",accent:"trip",tag:"Day trip · 30 min",slots:[
+      ["Getting there","Train from Paddington (change at Slough) or Waterloo direct — about 30–55 min. The shortest, easiest day trip from London."],
+      ["Daytime","<span class='place'>Windsor Castle</span> — the oldest occupied castle in the world and a working royal residence. The State Apartments, St George's Chapel, and (if timing lines up) the Changing of the Guard. Mostly step-free."],
+      ["Lunch","In Windsor town — plenty of pubs and tea rooms a short walk from the castle gates."],
+      ["Evening","Back in London by late afternoon. Easy dinner near the hotel."]
+    ],note:"💡 Book castle tickets online for a timed slot. Check it isn't a day the State Apartments are closed for an official event."},
+
+    {n:9,title:"Greenwich by river",date:"Tuesday · October 6",accent:"trip",tag:"Day trip · river",slots:[
+      ["Getting there","Take the <span class='place'>Thames Clipper river bus</span> from Westminster Pier (~45 min, scenic) — the boat ride is half the fun."],
+      ["Daytime","<span class='place'>Cutty Sark</span> (historic clipper ship), the <span class='place'>Royal Observatory</span> & Prime Meridian (Uber to the top of the hill if Dad prefers), and the free <span class='place'>National Maritime Museum</span>. Stand with a foot in each hemisphere."],
+      ["Lunch","Riverside in Greenwich — loads of options near the market."],
+      ["Return","River bus or DLR back. Quiet dinner near the hotel."]
+    ],note:"💡 The hill up to the Observatory is the only real climb — a quick taxi to the top removes it entirely."},
+
+    {n:10,title:"Gentle green day",date:"Wednesday · October 7",accent:"rest",tag:"Easy",slots:[
+      ["Idea A","<span class='place'>Kew Gardens</span> — UNESCO botanic gardens, the Palm House and Treetop Walkway, flat paths and benches throughout. The most restful 'big' outing on the list."],
+      ["Idea B","<span class='place'>Richmond</span> — riverside town, easy walk along the Thames, classic pub lunch. Low-key and pretty."],
+      ["Or simply","An unhurried neighborhood day: Notting Hill & Portobello Road, or Marylebone's charming high street."],
+      ["Dinner","Relaxed and local — save the appetite for tomorrow's farewell."]
+    ],note:"💡 A flex day by design — read the group's energy that morning and pick the lightest option that still feels like a nice day out."},
+
+    {n:11,title:"Hampton Court & a farewell dinner",date:"Thursday · October 8",accent:"iconic",tag:"Iconic",slots:[
+      ["Daytime","<span class='place'>Hampton Court Palace</span> (~35 min train from Waterloo) — Henry VIII's Tudor palace, the Great Hall, the kitchens, and the famous maze. Rich history, mostly flat, easy half-day. <em>Or</em> keep it in town if everyone's tired."],
+      ["Late afternoon","Back to the hotel to rest and freshen up before the last big evening."],
+      ["Farewell dinner","Make it special: <span class='place'>Rules</span> (London's oldest restaurant, est. 1798), <span class='place'>The Wolseley</span> (a beautiful grand room), or <span class='place'>Hawksmoor</span> (top British steak). Book ahead."]
+    ],note:"💡 If Hampton Court feels like one trip too many, drop it — Day 11 works just as well as a slow last day plus the farewell dinner."},
+
+    {n:12,title:"Departure",date:"Friday · October 9",accent:"rest",tag:"Travel day",slots:[
+      ["Morning","Late breakfast, pack, last bag of souvenirs."],
+      ["To the airport","Uber / black cab (~45–90 min) or Heathrow Express from Paddington (15 min). Be at LHR ~3 hours before an international departure."]
+    ],note:"💡 Pre-book the car the night before. Friday morning traffic to Heathrow can be heavy — give yourself the buffer."}
+  ],
+
+  food: [
+    {n:1,title:"Arrival & a gentle first bite",date:"Monday · September 28",accent:"rest",tag:"Easy · jetlag",slots:[
+      ["Getting in","Most West-Coast flights land LHR morning to midday. Easiest with tired parents and luggage: <span class='place'>Uber / black cab straight to the hotel</span> (~£70, 45–90 min)."],
+      ["Afternoon","Bag-drop, then a short walk to wake up — grab a coffee and a pastry to push through to evening. Don't nap past 4pm."],
+      ["Dinner","Keep it calm and clean — a comforting bowl at <span class='place'>Wagamama</span> or a classic <span class='place'>pub roast</span> near the hotel. Bed by 9pm."]
+    ],note:"💡 Save the serious eating for tomorrow — a light, early first dinner is the kindest thing for jetlagged stomachs."},
+
+    {n:2,title:"Borough Market & the South Bank",date:"Tuesday · September 29",accent:"iconic",tag:"Food · market",slots:[
+      ["Morning","<span class='place'>Borough Market</span> on a weekday (far calmer than Saturday). Graze: Bread Ahead doughnuts, Brindisa chorizo rolls, Monmouth coffee, a Kappacasein cheese toastie."],
+      ["Midday","Slow riverside walk along the South Bank. Bathrooms at the market and at Tate Modern."],
+      ["Afternoon","Optional <span class='place'>Tate Modern</span> (free, lots of seating), or back to the hotel to rest."],
+      ["Dinner","<span class='place'>Padella</span> for handmade pasta (go early to beat the queue) or the historic <span class='place'>George Inn</span> pub beside Borough."]
+    ],note:"💡 Markets are best in small bites — graze, don't book a heavy sit-down lunch on top of it."},
+
+    {n:3,title:"Chinatown, Soho & dim sum",date:"Wednesday · September 30",accent:"iconic",tag:"Food",slots:[
+      ["Late morning","Ease in around Covent Garden / Leicester Square — no early alarm."],
+      ["Lunch","<span class='place'>Dim sum in Chinatown</span> — a clean, established room your parents will feel right at home in (book a table). Har gow, char siu bao, the works."],
+      ["Afternoon","Chinatown bakeries and bubble tea, then Soho's food streets. Duck into the <span class='place'>National Gallery</span> (free, plenty of seating) if there's energy."],
+      ["Dinner","Light — you'll have grazed all afternoon."]
+    ],note:"💡 Chinatown is flat, central and low-stress — an easy, familiar food day in the middle of the trip."},
+
+    {n:4,title:"A food hall & proper afternoon tea",date:"Thursday · October 1",accent:"iconic",tag:"Food · tea",slots:[
+      ["Morning","<span class='place'>Seven Dials Market</span> or a covered food hall — browse and snack indoors, weather-proof and relaxed."],
+      ["4:00pm","Proper <span class='place'>afternoon tea</span> — The Wolseley (~£40), Brown's (~£70), or Claridge's (~£80). The food centerpiece of the trip for Mom."],
+      ["Evening","Optional West End show nearby; skip dinner — you'll be full from tea."]
+    ],note:"💡 Book tea ~1 month out. Dress up a little — this is the meal Mom will photograph."},
+
+    {n:5,title:"Indian London",date:"Friday · October 2",accent:"iconic",tag:"Food",slots:[
+      ["Brunch","<span class='place'>Dishoom</span> — the bacon naan roll and house chai are London icons; spotless and very accommodating on dietary needs (book ahead)."],
+      ["Afternoon","Easy — browse a spice shop or a grocery hall, or simply rest after a big brunch."],
+      ["Dinner","Light and local near the hotel."]
+    ],note:"💡 Curry is as 'London' as fish and chips — and Dishoom is the gentlest, cleanest version for Dad."},
+
+    {n:6,title:"Slow morning & a neighborhood market",date:"Saturday · October 3",accent:"rest",tag:"Rest day",slots:[
+      ["Morning","Sleep in. No alarm. The built-in recovery day."],
+      ["Midday","A relaxed local market — <span class='place'>Maltby Street (Ropewalk)</span> Saturday food stalls or charming <span class='place'>Marylebone</span> — both smaller and calmer than Borough."],
+      ["Afternoon","'Mom shops, Dad naps.' Edible souvenirs: tea, biscuits, chocolate."],
+      ["Dinner","Comforting and close to the hotel."]
+    ],note:"💡 Protect this day — it resets everyone before the two day trips that follow."},
+
+    {n:7,title:"Sunday roast & a park",date:"Sunday · October 4",accent:"iconic",tag:"Food",slots:[
+      ["Lunch","The great British ritual — a proper <span class='place'>Sunday roast</span> at a top gastropub (Blacklock, The Camberwell Arms, or a quality local). Book; the good ones sell out."],
+      ["Afternoon","Gentle <span class='place'>Hyde Park / Kensington Gardens</span> stroll to walk it off — flat paths, benches everywhere."],
+      ["Evening","Light — you'll still be full from lunch."]
+    ],note:"💡 Sunday roast is a once-a-week thing — Sunday is the day to spend it."},
+
+    {n:8,title:"Windsor Castle & a cream tea",date:"Monday · October 5",accent:"trip",tag:"Day trip · 30 min",slots:[
+      ["Getting there","Train from Paddington/Waterloo, ~30–55 min — the easiest day trip from London."],
+      ["Daytime","<span class='place'>Windsor Castle</span> (the oldest occupied castle in the world), then a classic English <span class='place'>cream tea</span> or pub lunch in Windsor town."],
+      ["Evening","Back in London by late afternoon; easy dinner near the hotel."]
+    ],note:"💡 A sight plus a quintessential scones-and-clotted-cream stop — history and food in one short, gentle day."},
+
+    {n:9,title:"Greenwich by river & its market",date:"Tuesday · October 6",accent:"trip",tag:"Day trip · river",slots:[
+      ["Getting there","<span class='place'>Thames Clipper river bus</span> from Westminster Pier (~45 min, scenic) — the boat ride is half the fun."],
+      ["Lunch","<span class='place'>Greenwich Market</span> — a covered market packed with street-food stalls, easy grazing for everyone."],
+      ["Afternoon","Cutty Sark and the Royal Observatory at an easy pace (taxi up the hill if Dad prefers)."],
+      ["Return","River bus or DLR back. Quiet dinner near the hotel."]
+    ],note:"💡 Greenwich Market is one of London's best for sampling — go hungry."},
+
+    {n:10,title:"Flex day & an East-End classic",date:"Wednesday · October 7",accent:"rest",tag:"Easy",slots:[
+      ["Idea A","A gentle <span class='place'>Marylebone</span> food-street wander — a cheese shop, a bakery, and a long, slow lunch."],
+      ["Idea B","If there's energy, an East-End icon: a salt-beef bagel at <span class='place'>Beigel Bake</span> on Brick Lane (cheap, quick, legendary)."],
+      ["Or simply","A slow neighborhood day with no fixed plan."],
+      ["Dinner","Relaxed — save room for tomorrow's send-off."]
+    ],note:"💡 Read the group's energy and pick the lightest option that still feels like a treat."},
+
+    {n:11,title:"Last bites & a farewell feast",date:"Thursday · October 8",accent:"iconic",tag:"Food · farewell",slots:[
+      ["Daytime","Revisit a favorite market or food hall for last bites and edible souvenirs to carry home."],
+      ["Late afternoon","Back to the hotel to rest and freshen up before the big evening."],
+      ["Farewell dinner","Make it special: <span class='place'>Rules</span> (London's oldest restaurant, est. 1798), <span class='place'>Hawksmoor</span> (top British steak), or a celebratory <span class='place'>Cantonese feast</span> if the family prefers. Book ahead."]
+    ],note:"💡 This is the send-off meal — pick the room everyone will remember."},
+
+    {n:12,title:"A full English, then home",date:"Friday · October 9",accent:"rest",tag:"Travel day",slots:[
+      ["Morning","A proper <span class='place'>full English breakfast</span> somewhere good before you go — the last great London plate."],
+      ["To the airport","Uber / black cab (~45–90 min) or Heathrow Express from Paddington (15 min). Be at LHR ~3 hours early."]
+    ],note:"💡 Pre-book the car the night before — Friday morning traffic to Heathrow is heavy."}
+  ]
+};
+
+/* ---------- Render ---------- */
+function dayCard(d){
+  const cls = d.accent==='rest' ? ' rest' : d.accent==='trip' ? ' trip' : '';
+  const tagCls = d.accent==='rest' ? ' rest' : d.accent==='trip' ? ' trip' : '';
+  const slots = d.slots.map(s =>
+    "<div class='slot'><span class='slot-label'>"+s[0]+"</span><p>"+s[1]+"</p></div>"
+  ).join('');
+  return "<article class='day"+cls+"' id='day"+d.n+"'>"
+    + "<div class='day-head'>"
+    +   "<span class='day-num'>Day "+d.n+"</span>"
+    +   "<div class='grow'><h3>"+d.title+"</h3><p class='day-date'>"+d.date+"</p></div>"
+    +   "<span class='tag"+tagCls+"'>"+d.tag+"</span>"
+    + "</div>"
+    + "<div class='slots'>"+slots+"</div>"
+    + (d.note ? "<p class='day-note'>"+d.note+"</p>" : "")
+    + "</article>";
+}
+
+function render(mode){
+  if(!ITIN[mode]) mode = 'history';
+  document.getElementById('days').innerHTML = ITIN[mode].map(dayCard).join('');
+  document.getElementById('focusline').textContent = FOCUS[mode];
+  document.querySelectorAll('.tabs button').forEach(b =>
+    b.classList.toggle('active', b.dataset.mode === mode)
+  );
+  try { localStorage.setItem('londonFocus', mode); } catch(e){}
+}
+
+document.querySelectorAll('.tabs button').forEach(b =>
+  b.addEventListener('click', () => render(b.dataset.mode))
+);
+
+let saved = 'history';
+try { saved = localStorage.getItem('londonFocus') || 'history'; } catch(e){}
+render(saved);
+</script>
+
+</body>
+</html>
